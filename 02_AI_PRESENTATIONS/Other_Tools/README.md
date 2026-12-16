@@ -41,3 +41,8 @@ This folder indexes individual AI-generated example decks. The binary files are 
 ## Important research note
 
 These examples are useful for studying visual patterns and prompt-to-deck output, but they are not evidence that the facts in a generated deck are correct. Check claims, numbers, charts, sources and image rights independently before treating a deck as a model answer.
+
+## Large AI / synthetic corpora
+
+- [Sinabis 100K synthetic PPTX dataset](https://huggingface.co/datasets/sinabis-group/sinabis-100k-synthetic-pptx) — 101,000 synthetic presentations, with PPTX ZIP and metadata manifest. Kept separate from human-created examples.
+- [SlideAudit mixed benchmark](https://pmc.ncbi.nlm.nih.gov/articles/PMC13227769/) — 2,400 slides from human-shared and Gemini-generated sources; use its source labels rather than treating the full set as AI output.
