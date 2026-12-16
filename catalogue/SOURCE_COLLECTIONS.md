@@ -58,17 +58,16 @@ Do not blindly import every file into this Git repository. Large corpora can be 
 
 ## Reproducible bulk metadata import
 
-The repository now includes `scripts/import_zenodo10k_manifest.py`. It downloads the small Parquet metadata file for PPTAgent / Zenodo10K and creates `catalogue/zenodo10k_manifest.csv` with one row per source deck (the dataset card reports 10,448 records).
+Importers (metadata only, no PPTX download), verified against the real source schemas on 2026-12-16:
 
-This process downloads metadata only. It does **not** download the approximately 242 GB of presentation files or copy those files into this Git repository.
+| Script | Output | Rows |
+|---|---|---:|
+| `scripts/import_zenodo10k_manifest.py` | `manifests/zenodo10k.csv.gz` | 10,393 |
+| `scripts/import_cdnpdf_manifest.py` | `manifests/cdnpdf.csv.gz` | 202,040 |
+| `scripts/import_sinabis_manifest.py` | `manifests/sinabis_synthetic.csv.gz` | 101,000 |
 
-Run locally:
+Then `scripts/build_reports.py` regenerates `datasets_registry.csv` and `QUALITY_REPORT.md`. Columns and provenance rules: `DATA_DICTIONARY.md`.
 
-```bash
-python -m pip install pandas pyarrow
-python scripts/import_zenodo10k_manifest.py
-```
+The Zenodo10K source schema matched the original script's assumptions (filename, size, url, license, title, created, updated, doi, checksum). Its 10,448 rows contain 55 duplicate files (same URL or checksum), merged in the manifest.
 
-The generated manifest preserves each record's title, filename, original file URL, DOI, declared licence, dates, size and checksum. Rows are deliberately marked as unreviewed human-candidate material: verify the original Zenodo record, creator/authorship and licence before using a deck in a human-vs-AI comparison. Do not treat a dataset-level statement as a substitute for checking the individual record.
-
-The 15,364-slide Zenodo Visual Index is a separate resource: it indexes slides from permissively licensed PPTX source decks, but its 2.1 GB archive is not imported into this repository. Keep the two datasets separate to avoid mixing deck-level records with slide-level records.
+The 15,364-slide Zenodo Visual Index is slide-level and remains unimported, to avoid mixing slides with decks.
