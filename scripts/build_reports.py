@@ -33,6 +33,24 @@ DATASETS = [
      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-100k-synthetic-pptx",
      "declared": "101,000 PPTX (8.54 GB zip)", "licence": "cc-by-4.0",
      "script": "scripts/import_sinabis_manifest.py"},
+    {"manifest": "zenodo_presentations.csv.gz",
+     "dataset": "Zenodo presentations (resource_type=presentation)",
+     "url": "https://zenodo.org/search?f=resource_type%3Apresentation",
+     "declared": "102,121 records in API search (2026-12-16)",
+     "licence": "per-record (Zenodo metadata)",
+     "script": "scripts/import_zenodo_presentations.py"},
+    {"manifest": "znanio.csv.gz", "dataset": "znanio.ru presentations parts 1+2",
+     "url": "https://huggingface.co/datasets/nyuuzyou/znanio-presentations-part1",
+     "declared": "144,280 PPTX", "licence": "dataset card: CC0; item rights unverified",
+     "script": "scripts/import_znanio_manifest.py"},
+    {"manifest": "ai_examples.csv.gz", "dataset": "AI-generated examples (documented origin)",
+     "url": "https://github.com/scraperai/awesome-presentations",
+     "declared": "30 Prezka decks (PDF+PPTX) + 7 benchmark decks",
+     "licence": "cc0-1.0 / mit", "script": "scripts/import_ai_examples.py"},
+    {"manifest": "hf_file_lists.csv.gz", "dataset": "Datacluster sample + SlidesBench",
+     "url": "https://huggingface.co/datasets/F171636/SlidesBench",
+     "declared": "23 + 976 files", "licence": "cc-by-4.0 / apache-2.0 tag",
+     "script": "scripts/import_hf_file_lists.py"},
 ]
 NOT_IMPORTED = [
     ("Visual Index of Teaching Slides", "https://zenodo.org/records/23453562",
@@ -40,11 +58,19 @@ NOT_IMPORTED = [
      "Slide-level index inside a 2.1 GB data.zip; not imported to avoid mixing slides with decks."),
     ("SlideAudit", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13227769/",
      "2,400 slides (mixed human/AI)", "see paper", "No bulk metadata file located; not imported."),
-    ("Datacluster multi-domain human PPTX sample",
-     "https://huggingface.co/datasets/Dataclusterlabspvtltd/multi-domain-powerpoint-presentation-dataset",
-     "23 decks", "see card", "Small; candidate for manual curated rows."),
     ("Slide Gestalt corpus", "https://www.yihaopeng.tw/pdf/CHI23_Slide_Gestalt.pdf",
      "121,000+ Google Slides decks", "n/a", "Described in a paper; no public bulk download."),
+    ("zenodo-presentations-open (davanstrien)",
+     "https://huggingface.co/datasets/davanstrien/zenodo-presentations-open",
+     "663,949 page images", "per record", "Page-level images of Zenodo PDFs; records covered by "
+     "the Zenodo API harvest instead."),
+    ("TIB AV-Portal slides / DreamStruct / academic-conference-slides",
+     "https://huggingface.co/datasets/gigant/tib_slides", "16k-56k slide images", "varies",
+     "Slide images without per-deck source URLs; not presentation-file references."),
+    ("Sinabis 1M synthetic PPTX",
+     "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pptx",
+     "1,000,000 synthetic decks", "cc-by-4.0",
+     "Superset of the imported 100K edition; skipped to keep the repository light."),
 ]
 
 
@@ -127,6 +153,14 @@ def main() -> None:
     lines += table(curated_cat, "Curated category") + [""]
     lines += table(totals_dataset, "Manifest dataset") + [""]
     lines += table(totals_prov, "Provenance class (all manifests)") + [""]
+    z10k, zen = MANIFEST_DIR / "zenodo10k.csv.gz", MANIFEST_DIR / "zenodo_presentations.csv.gz"
+    if z10k.exists() and zen.exists():
+        a = {r["source_record_id"] for r in read_manifest(z10k)}
+        b = {r["source_record_id"] for r in read_manifest(zen)}
+        lines += ["## Cross-dataset overlap", "",
+                  f"- Zenodo records present in both Zenodo10K and the Zenodo API harvest: "
+                  f"{len(a & b):,} (Zenodo10K records: {len(a):,}). Rows stay in both manifests "
+                  "(file-level vs record-level); join on `source_record_id`.", ""]
     lines += ["## Per dataset", ""] + per_dataset_sections
     lines += ["## Method and limits", "",
               "- Deduplication: Zenodo10K on file URL and source checksum; cdnpdf on page URL "
@@ -139,7 +173,10 @@ def main() -> None:
               "- \"Human probable\" in Zenodo10K rests only on upload date before 2022-11-30: "
               "a weak indicator, never a verification.",
               "- cdnpdf rows have no author, date or per-item licence: all \"Unknown\".",
-              "- Sinabis rows are synthetic and must stay out of human/AI comparisons.", ""]
+              "- Sinabis rows are synthetic and must stay out of human/AI comparisons.",
+              "- AI examples are vendor or benchmark-publisher declarations, not independent "
+              "verification; they are few compared with human candidates.",
+              "- \"Human probable\" for Zenodo API and znanio rows uses the same date heuristic.", ""]
     REPORT.write_text("\n".join(lines), encoding="utf-8")
     print(f"wrote {REGISTRY} and {REPORT}; manifest rows {total:,}")
 

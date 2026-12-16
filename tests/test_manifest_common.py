@@ -74,6 +74,30 @@ class CommonTests(unittest.TestCase):
         self.assertEqual(classify("")[0], "Unknown")
 
 
+class ZenodoApiTests(unittest.TestCase):
+    def test_to_row_prefers_slide_file(self):
+        from import_zenodo_presentations import to_row
+        hit = {"id": 42, "doi": "10.5281/zenodo.42",
+               "metadata": {"title": "Talk", "publication_date": "2019-05-01",
+                            "creators": [{"name": "Doe, Jane", "affiliation": "Uni"}],
+                            "license": {"id": "cc-by-4.0"}, "access_right": "open"},
+               "files": [{"key": "data.zip", "size": 1, "links": {"self": "https://z/a"}},
+                         {"key": "talk.pptx", "size": 2, "checksum": "md5:x",
+                          "links": {"self": "https://z/b"}}]}
+        row = to_row(hit, "2026-12-16")
+        self.assertEqual(row["record_id"], "ZEN-42")
+        self.assertEqual(row["file_url"], "https://z/b")
+        self.assertEqual(row["format"], "PPTX")
+        self.assertEqual(row["provenance_class"], "Human probable")
+        self.assertEqual(row["creator"], "Doe, Jane")
+
+    def test_to_row_without_files_or_date(self):
+        from import_zenodo_presentations import to_row
+        row = to_row({"id": 7, "metadata": {"title": "X"}}, "2026-12-16")
+        self.assertEqual(row["file_url"], "")
+        self.assertEqual(row["provenance_class"], "Unknown")
+
+
 class ManifestFileTests(unittest.TestCase):
     """Checks on the committed manifests, when present."""
 
@@ -83,6 +107,9 @@ class ManifestFileTests(unittest.TestCase):
             rows = read_manifest(path)
             ids = [r["record_id"] for r in rows]
             self.assertEqual(len(ids), len(set(ids)), path.name)
+            if path.name == "ai_examples.csv.gz":
+                self.assertTrue({r["provenance_class"] for r in rows}
+                                <= {"AI-generated verified", "Unknown"})
             if "sinabis" in path.name:
                 self.assertEqual({r["provenance_class"] for r in rows}, {"Synthetic"})
             else:
