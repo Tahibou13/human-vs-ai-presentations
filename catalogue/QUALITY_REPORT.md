@@ -5,7 +5,7 @@ Generated 2026-12-16 by `python scripts/build_reports.py` from the files in `cat
 ## Totals
 
 - Curated catalogue (`references.csv`): **89** rows (individual decks and index pages mixed; see Category).
-- Large-dataset manifests: **455,124** unique file references.
+- Large-dataset manifests: **788,470** unique file references.
 - PPTX/PDF files downloaded into the repository: **0** (metadata only).
 
 | Curated category | Count |
@@ -16,17 +16,21 @@ Generated 2026-12-16 by `python scripts/build_reports.py` from the files in `cat
 
 | Manifest dataset | Count |
 |---|---:|
+| DataCite presentation DOIs (excl. Zenodo, Figshare) | 249,088 |
 | cdnpdf presentations parts 1+2 | 202,040 |
 | znanio.ru presentations parts 1+2 | 140,628 |
 | Sinabis 100K synthetic PPTX | 101,000 |
+| Figshare presentations | 56,295 |
+| Internet Archive items with PowerPoint files | 22,225 |
 | PPTAgent / Zenodo10K | 10,393 |
+| HAL lectures + conference presentations | 5,738 |
 | Datacluster sample + SlidesBench | 996 |
 | AI-generated examples (documented origin) | 67 |
 
 | Provenance class (all manifests) | Count |
 |---|---:|
-| Unknown | 222,882 |
-| Human probable | 131,176 |
+| Unknown | 359,723 |
+| Human probable | 327,681 |
 | Synthetic | 101,000 |
 | AI-generated verified | 66 |
 
@@ -173,6 +177,185 @@ Empty fields: creator (67), ai_tool (1), date_created (60), slide_count (60), li
 | Human probable | 23 |
 
 Empty fields: creator (996), organization (996), ai_tool (996), date_created (996), slide_count (996), language (996), licence_url (973), doi (996), checksum (41), remarks (996)
+
+### Figshare presentations
+
+- Manifest rows (after deduplication): **56,295**
+- Declared by source: not stated by API
+- Rows with a file URL: 0
+- Rows with a known licence: 0
+- Rows with creator: 0
+- Slides counted (where the source gives them): n/a
+- PPTX files downloaded and verified: 0
+
+| Provenance class | Count |
+|---|---:|
+| Human probable | 34,230 |
+| Unknown | 22,065 |
+
+| Year created | Count |
+|---|---:|
+| 2023 | 7,778 |
+| 2021 | 6,109 |
+| 2022 | 5,716 |
+| 2020 | 5,413 |
+| 2026 | 4,909 |
+| 2024 | 4,794 |
+| 2018 | 4,405 |
+| 2019 | 4,295 |
+| 2025 | 4,053 |
+| 2017 | 3,217 |
+| 2016 | 2,481 |
+| 2015 | 1,449 |
+| 2014 | 895 |
+| 2013 | 636 |
+| 2012 | 68 |
+
+Empty fields: creator (56,295), organization (56,295), ai_tool (56,295), file_url (56,295), format (56,295), slide_count (56,295), language (56,295), licence (56,295), licence_url (56,295), doi (3,991), file_size_bytes (56,295), checksum (56,295)
+
+### HAL lectures + conference presentations
+
+- Manifest rows (after deduplication): **5,738**
+- Declared by source: 4,894 LECTURE + 844 PRESCONF with file
+- Rows with a file URL: 5,738
+- Rows with a known licence: 5,738
+- Rows with creator: 5,737
+- Slides counted (where the source gives them): n/a
+- PPTX files downloaded and verified: 0
+
+| Provenance class | Count |
+|---|---:|
+| Human probable | 4,058 |
+| Unknown | 1,680 |
+
+| Year created | Count |
+|---|---:|
+| 2024 | 507 |
+| 2025 | 451 |
+| 2023 | 443 |
+| 2022 | 374 |
+| 2020 | 351 |
+| 2021 | 345 |
+| 2018 | 311 |
+| 2019 | 298 |
+| 2026 | 256 |
+| 2017 | 240 |
+| 2016 | 238 |
+| 2010 | 224 |
+| 2015 | 200 |
+| 2014 | 199 |
+| 2013 | 198 |
+
+| Language | Count |
+|---|---:|
+| fr | 3,071 |
+| en | 2,572 |
+| es | 29 |
+| de | 21 |
+| pt | 18 |
+| it | 16 |
+| ru | 4 |
+| zh | 2 |
+| ja | 2 |
+| fa | 1 |
+
+Empty fields: creator (1), organization (5), ai_tool (5,738), slide_count (5,738), doi (5,579), file_size_bytes (5,738), checksum (5,738)
+
+### Internet Archive items with PowerPoint files
+
+- Manifest rows (after deduplication): **22,225**
+- Declared by source: 22,225 items (advancedsearch numFound)
+- Rows with a file URL: 0
+- Rows with a known licence: 3,786
+- Rows with creator: 9,260
+- Slides counted (where the source gives them): n/a
+- PPTX files downloaded and verified: 0
+
+| Provenance class | Count |
+|---|---:|
+| Human probable | 13,579 |
+| Unknown | 8,646 |
+
+| Year created | Count |
+|---|---:|
+| 2026 | 653 |
+| 2025 | 487 |
+| 2024 | 457 |
+| 2019 | 416 |
+| 2017 | 410 |
+| 2023 | 398 |
+| 2015 | 381 |
+| 2021 | 381 |
+| 2016 | 358 |
+| 2018 | 358 |
+| 2014 | 300 |
+| 2020 | 292 |
+| 2022 | 262 |
+| 2013 | 258 |
+| 2011 | 150 |
+
+| Language | Count |
+|---|---:|
+| (empty) | 11,514 |
+| eng | 4,219 |
+| English | 2,007 |
+| spa | 656 |
+| Arabic | 551 |
+| Spanish | 301 |
+| ara | 212 |
+| ind | 179 |
+| baq | 177 |
+| fre | 136 |
+
+Empty fields: creator (12,965), organization (22,225), ai_tool (22,225), date_created (15,725), file_url (22,225), slide_count (22,225), language (11,514), licence_url (18,439), doi (22,225), file_size_bytes (22,225), checksum (22,225)
+
+### DataCite presentation DOIs (excl. Zenodo, Figshare)
+
+- Manifest rows (after deduplication): **249,088**
+- Declared by source: 249,088 DOIs (532,059 incl. Zenodo/Figshare)
+- Rows with a file URL: 0
+- Rows with a known licence: 24,459
+- Rows with creator: 249,025
+- Slides counted (where the source gives them): n/a
+- PPTX files downloaded and verified: 0
+
+| Provenance class | Count |
+|---|---:|
+| Human probable | 144,638 |
+| Unknown | 104,450 |
+
+| Year created | Count |
+|---|---:|
+| 2024 | 23,909 |
+| 2019 | 23,032 |
+| 2025 | 22,501 |
+| 2020 | 22,454 |
+| 2021 | 21,635 |
+| 2023 | 21,223 |
+| 2018 | 20,761 |
+| 2017 | 18,938 |
+| 2026 | 18,909 |
+| 2022 | 17,893 |
+| 2016 | 10,859 |
+| 2015 | 4,961 |
+| 2014 | 3,498 |
+| 2013 | 2,800 |
+| 2012 | 2,255 |
+
+| Language | Count |
+|---|---:|
+| en | 114,242 |
+| (empty) | 86,813 |
+| es | 13,168 |
+| de | 9,894 |
+| pt | 5,626 |
+| fr | 4,658 |
+| ca | 2,873 |
+| id | 2,360 |
+| ms | 1,980 |
+| it | 1,090 |
+
+Empty fields: creator (63), ai_tool (249,088), date_created (5), source_page_url (43), file_url (249,088), format (248,230), slide_count (249,088), language (86,813), licence (115), licence_url (224,536), file_size_bytes (249,088), checksum (249,088)
 
 ## Method and limits
 

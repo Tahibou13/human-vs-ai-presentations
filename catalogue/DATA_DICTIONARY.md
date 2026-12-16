@@ -17,7 +17,7 @@ Empty cell = value not provided by the source. Nothing is inferred except the fi
 
 | Column | Meaning |
 |---|---|
-| `record_id` | Stable ID: `Z10K-<zenodo record>-<hash of file URL>`, `CDN-<cdnpdf page id>`, `SIN-<source idx>`, `ZEN-<zenodo record>`, `ZNA-<znanio id>`, `AIX-...` (AI examples), `DCL-`/`SLB-<hash of path>` (HF file lists). |
+| `record_id` | Stable ID: `Z10K-<zenodo record>-<hash of file URL>`, `CDN-<cdnpdf page id>`, `SIN-<source idx>`, `ZEN-<zenodo record>`, `ZNA-<znanio id>`, `AIX-...` (AI examples), `DCL-`/`SLB-<hash of path>` (HF file lists), `FIG-<figshare id>`, `HAL-<halId>`, `IA-<archive.org identifier>`, `DC-<doi>`. |
 | `dataset` | Source dataset name. |
 | `source_record_id` | Identifier in the source (Zenodo record, cdnpdf page id, Sinabis idx). |
 | `title` | Title as published by the source. |
@@ -47,5 +47,6 @@ Empty cell = value not provided by the source. Nothing is inferred except the fi
 - **cdnpdf**: always `Unknown` (no author, date or method in metadata).
 - **Zenodo API harvest** and **znanio**: same date rule as Zenodo10K (`Human probable` before 2022-11-30, else `Unknown`).
 - **AI examples**: `AI-generated verified` with evidence `declared by vendor` / `declared by benchmark publisher`; the benchmark baseline template is `Unknown`.
+- **Figshare, HAL, Internet Archive**: same date rule; **DataCite**: publication year <= 2021 -> `Human probable`, otherwise `Unknown` (year only).
 - **Datacluster**: `Human probable` (vendor statement); **SlidesBench**: `Unknown` (no card).
 - **Sinabis**: always `Synthetic`. Never mix with human or real AI examples.

@@ -7,9 +7,13 @@ The goal is to build a traceable collection of presentation examples, slide deck
 ## Current catalogue
 
 - **Curated catalogue**: 89 rows in [catalogue/references.csv](catalogue/references.csv) (recounted 2026-12-16).
-- **Large-dataset manifests**: 455,124 unique presentation-file references in [catalogue/manifests/](catalogue/manifests/), metadata only (see the [quality report](catalogue/QUALITY_REPORT.md) for current figures):
+- **Large-dataset manifests**: 788,470 unique presentation-file references in [catalogue/manifests/](catalogue/manifests/), metadata only (see the [quality report](catalogue/QUALITY_REPORT.md) for current figures):
+  - DataCite presentation DOIs outside Zenodo/Figshare: 249,088 (institutional repositories);
   - cdnpdf educational presentations, parts 1+2: 202,040 (provenance Unknown);
   - znanio.ru educational presentations, parts 1+2: 140,628 (3,653 duplicate files merged);
+  - Figshare presentations: 56,295;
+  - Internet Archive items with PowerPoint files: 22,225;
+  - HAL lectures and conference presentation documents: 5,738;
   - PPTAgent / Zenodo10K: 10,393 (10,448 source rows, 55 duplicates merged);
   - Datacluster human sample + SlidesBench: 996;
   - AI-generated examples with documented origin: 67 files (Prezka AI showcase, same-brief benchmark of ChatGPT, Claude, Copilot, Canva AI, Manus, Slaide);
@@ -29,6 +33,10 @@ python scripts/import_zenodo_presentations.py   # ~2-3 h, rate-limited API
 python scripts/import_znanio_manifest.py
 python scripts/import_ai_examples.py
 python scripts/import_hf_file_lists.py
+python scripts/import_figshare_presentations.py
+python scripts/import_hal_presentations.py
+python scripts/import_internet_archive_powerpoint.py
+python scripts/import_datacite_presentations.py
 python scripts/build_reports.py
 python -m unittest discover -s tests
 ```
