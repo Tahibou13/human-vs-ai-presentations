@@ -6,7 +6,7 @@ The goal is to build a traceable collection of presentation examples, slide deck
 
 ## Current catalogue
 
-The catalogue currently contains **89 individual entries**. Some entries are individual deck examples; others are large discovery portals that must be broken down into individual decks as they are reviewed. See [catalogue/references.csv](catalogue/references.csv).
+The curated catalogue currently contains **89 entries**. In addition, the repository now includes a reproducible importer for the **10,448-record PPTAgent / Zenodo10K metadata index**. The importer creates a separate manifest and does not download the approximately 242 GB of PPTX files. See [catalogue/references.csv](catalogue/references.csv), [source collections](catalogue/SOURCE_COLLECTIONS.md) and [the importer](scripts/import_zenodo10k_manifest.py).
 
 ## Repository structure
 
@@ -15,7 +15,8 @@ The catalogue currently contains **89 individual entries**. Some entries are ind
 - `03_CANVA_REFERENCES/` — Canva inspiration and template references. Copyrighted templates are linked, not redistributed.
 - `04_COMPARATIVE_ANALYSIS/` — [analysis worksheet](04_COMPARATIVE_ANALYSIS/ANALYSIS_TEMPLATE.md) and [research methodology](04_COMPARATIVE_ANALYSIS/METHODOLOGY.md).
 - `05_DESIGN_PRINCIPLES/` — reusable design principles.
-- `catalogue/` — central catalogue and [source collections directory](catalogue/SOURCE_COLLECTIONS.md).
+- `catalogue/` — central catalogue, [source collections directory](catalogue/SOURCE_COLLECTIONS.md), and generated large-dataset manifests.
+- `scripts/` — reproducible tools for importing external presentation metadata without mirroring large binary collections.
 
 ## Collection principles
 
