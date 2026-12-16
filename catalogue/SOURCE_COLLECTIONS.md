@@ -55,3 +55,20 @@ These datasets make a collection of thousands possible, but they are not interch
 ## Scaling policy
 
 Do not blindly import every file into this Git repository. Large corpora can be tens or hundreds of gigabytes and may have item-specific licences. Keep source manifests, metadata, checksums and provenance in this repository; link to original dataset hosting for large binary files. Download selected examples only when the licence permits it. Never mix synthetic AI decks with human-created decks in the same category.
+
+## Reproducible bulk metadata import
+
+The repository now includes `scripts/import_zenodo10k_manifest.py`. It downloads the small Parquet metadata file for PPTAgent / Zenodo10K and creates `catalogue/zenodo10k_manifest.csv` with one row per source deck (the dataset card reports 10,448 records).
+
+This process downloads metadata only. It does **not** download the approximately 242 GB of presentation files or copy those files into this Git repository.
+
+Run locally:
+
+```bash
+python -m pip install pandas pyarrow
+python scripts/import_zenodo10k_manifest.py
+```
+
+The generated manifest preserves each record's title, filename, original file URL, DOI, declared licence, dates, size and checksum. Rows are deliberately marked as unreviewed human-candidate material: verify the original Zenodo record, creator/authorship and licence before using a deck in a human-vs-AI comparison. Do not treat a dataset-level statement as a substitute for checking the individual record.
+
+The 15,364-slide Zenodo Visual Index is a separate resource: it indexes slides from permissively licensed PPTX source decks, but its 2.1 GB archive is not imported into this repository. Keep the two datasets separate to avoid mixing deck-level records with slide-level records.
