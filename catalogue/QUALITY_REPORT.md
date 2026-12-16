@@ -5,7 +5,7 @@ Generated 2026-12-16 by `python scripts/build_reports.py` from the files in `cat
 ## Totals
 
 - Curated catalogue (`references.csv`): **89** rows (individual decks and index pages mixed; see Category).
-- Large-dataset manifests: **788,470** unique file references.
+- Large-dataset manifests: **890,532** unique file references.
 - PPTX/PDF files downloaded into the repository: **0** (metadata only).
 
 | Curated category | Count |
@@ -19,6 +19,7 @@ Generated 2026-12-16 by `python scripts/build_reports.py` from the files in `cat
 | DataCite presentation DOIs (excl. Zenodo, Figshare) | 249,088 |
 | cdnpdf presentations parts 1+2 | 202,040 |
 | znanio.ru presentations parts 1+2 | 140,628 |
+| Zenodo presentations (resource_type=presentation) | 102,062 |
 | Sinabis 100K synthetic PPTX | 101,000 |
 | Figshare presentations | 56,295 |
 | Internet Archive items with PowerPoint files | 22,225 |
@@ -29,10 +30,14 @@ Generated 2026-12-16 by `python scripts/build_reports.py` from the files in `cat
 
 | Provenance class (all manifests) | Count |
 |---|---:|
-| Unknown | 359,723 |
-| Human probable | 327,681 |
+| Unknown | 422,780 |
+| Human probable | 366,686 |
 | Synthetic | 101,000 |
 | AI-generated verified | 66 |
+
+## Cross-dataset overlap
+
+- Zenodo records present in both Zenodo10K and the Zenodo API harvest: 6,600 (Zenodo10K records: 8,794). Rows stay in both manifests (file-level vs record-level); join on `source_record_id`.
 
 ## Per dataset
 
@@ -107,6 +112,54 @@ Empty fields: creator (202,040), organization (202,040), ai_tool (202,040), date
 | pl | 424 |
 
 Empty fields: creator (101,000), date_created (101,000), file_url (101,000), doi (101,000), checksum (101,000)
+
+### Zenodo presentations (resource_type=presentation)
+
+- Manifest rows (after deduplication): **102,062**
+- Declared by source: 102,121 records in API search (2026-12-16)
+- Rows with a file URL: 99,490
+- Rows with a known licence: 100,212
+- Rows with creator: 102,062
+- Slides counted (where the source gives them): n/a
+- PPTX files downloaded and verified: 0
+
+| Provenance class | Count |
+|---|---:|
+| Unknown | 63,057 |
+| Human probable | 39,005 |
+
+| Year created | Count |
+|---|---:|
+| 2026 | 22,343 |
+| 2025 | 17,358 |
+| 2024 | 12,369 |
+| 2023 | 10,347 |
+| 2022 | 9,458 |
+| 2021 | 7,627 |
+| 2019 | 5,951 |
+| 2020 | 5,264 |
+| 2018 | 3,362 |
+| 2017 | 2,192 |
+| 2016 | 1,442 |
+| 2015 | 1,001 |
+| 2014 | 610 |
+| 2013 | 463 |
+| 2008 | 432 |
+
+| Language | Count |
+|---|---:|
+| (empty) | 57,337 |
+| eng | 31,101 |
+| deu | 3,348 |
+| spa | 3,083 |
+| por | 1,664 |
+| fra | 1,165 |
+| ita | 897 |
+| ind | 409 |
+| ces | 274 |
+| rus | 251 |
+
+Empty fields: organization (23,193), ai_tool (102,062), file_url (2,572), format (2,643), slide_count (102,062), language (57,337), licence (1,850), licence_url (4,210), doi (148), file_size_bytes (2,572), checksum (2,572)
 
 ### znanio.ru presentations parts 1+2
 

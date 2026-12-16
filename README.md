@@ -7,7 +7,8 @@ The goal is to build a traceable collection of presentation examples, slide deck
 ## Current catalogue
 
 - **Curated catalogue**: 89 rows in [catalogue/references.csv](catalogue/references.csv) (recounted 2026-12-16).
-- **Large-dataset manifests**: 788,470 unique presentation-file references in [catalogue/manifests/](catalogue/manifests/), metadata only (see the [quality report](catalogue/QUALITY_REPORT.md) for current figures):
+- **Large-dataset manifests**: 890,532 presentation-file references in [catalogue/manifests/](catalogue/manifests/), metadata only (see the [quality report](catalogue/QUALITY_REPORT.md) for current figures):
+  - Zenodo API, resource_type=presentation: 102,062 records (6,600 also in Zenodo10K);
   - DataCite presentation DOIs outside Zenodo/Figshare: 249,088 (institutional repositories);
   - cdnpdf educational presentations, parts 1+2: 202,040 (provenance Unknown);
   - znanio.ru educational presentations, parts 1+2: 140,628 (3,653 duplicate files merged);
