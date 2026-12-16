@@ -6,7 +6,7 @@ The goal is to build a traceable collection of presentation examples, slide deck
 
 ## Current catalogue
 
-The catalogue currently contains **90 individual entries**. Some entries are individual deck examples; others are large discovery portals that must be broken down into individual decks as they are reviewed. See [catalogue/references.csv](catalogue/references.csv).
+The catalogue currently contains **89 individual entries**. Some entries are individual deck examples; others are large discovery portals that must be broken down into individual decks as they are reviewed. See [catalogue/references.csv](catalogue/references.csv).
 
 ## Repository structure
 
