@@ -6,7 +6,25 @@ The goal is to build a traceable collection of presentation examples, slide deck
 
 ## Current catalogue
 
-The curated catalogue currently contains **89 entries**. In addition, the repository now includes a reproducible importer for the **10,448-record PPTAgent / Zenodo10K metadata index**. The importer creates a separate manifest and does not download the approximately 242 GB of PPTX files. See [catalogue/references.csv](catalogue/references.csv), [source collections](catalogue/SOURCE_COLLECTIONS.md) and [the importer](scripts/import_zenodo10k_manifest.py).
+- **Curated catalogue**: 89 rows in [catalogue/references.csv](catalogue/references.csv) (recounted 2026-12-16).
+- **Large-dataset manifests**: 313,433 unique presentation-file references in [catalogue/manifests/](catalogue/manifests/), metadata only:
+  - PPTAgent / Zenodo10K: 10,393 (10,448 source rows, 55 duplicates merged);
+  - cdnpdf educational presentations, parts 1+2: 202,040 (provenance Unknown);
+  - Sinabis 100K: 101,000 **synthetic** decks, kept separate.
+- No PPTX file is stored in Git (the corpora total several hundred GB). Each row keeps the original URL, licence and checksum so files can be fetched on demand.
+
+See the [quality report](catalogue/QUALITY_REPORT.md), [datasets registry](catalogue/datasets_registry.csv), [data dictionary](catalogue/DATA_DICTIONARY.md) and [source collections](catalogue/SOURCE_COLLECTIONS.md).
+
+### Regenerate
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/import_zenodo10k_manifest.py
+python scripts/import_cdnpdf_manifest.py
+python scripts/import_sinabis_manifest.py
+python scripts/build_reports.py
+python -m unittest discover -s tests
+```
 
 ## Repository structure
 
@@ -16,6 +34,7 @@ The curated catalogue currently contains **89 entries**. In addition, the reposi
 - `04_COMPARATIVE_ANALYSIS/` — [analysis worksheet](04_COMPARATIVE_ANALYSIS/ANALYSIS_TEMPLATE.md) and [research methodology](04_COMPARATIVE_ANALYSIS/METHODOLOGY.md).
 - `05_DESIGN_PRINCIPLES/` — reusable design principles.
 - `catalogue/` — central catalogue, [source collections directory](catalogue/SOURCE_COLLECTIONS.md), and generated large-dataset manifests.
+- `tests/` — unit tests for the importers and checks on committed manifests.
 - `scripts/` — reproducible tools for importing external presentation metadata without mirroring large binary collections.
 
 ## Collection principles
