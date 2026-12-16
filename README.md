@@ -4,14 +4,18 @@ A curated research library for studying the differences between human-designed a
 
 The goal is to build a traceable collection of presentation examples, slide decks and design references, then compare storytelling, visual hierarchy, typography, composition and clarity.
 
+## Current catalogue
+
+The catalogue currently contains **83 individual entries**. Some entries are individual deck examples; others are large discovery portals that must be broken down into individual decks as they are reviewed. See [catalogue/references.csv](catalogue/references.csv).
+
 ## Repository structure
 
 - `01_HUMAN_PRESENTATIONS/` — human-designed decks, organized by Business, Academic, Scientific, Startup_Pitch, Marketing, Corporate, Minimalist and Creative.
-- `02_AI_PRESENTATIONS/` — AI-generated decks, organized by ChatGPT, Gamma, Canva_AI, Beautiful_AI and Other_Tools.
+- `02_AI_PRESENTATIONS/` — AI-generated decks, organized by ChatGPT, Gamma, Canva_AI, Beautiful_AI and Other_Tools. The Other_Tools index links individual AI-generated PDF/PPTX examples.
 - `03_CANVA_REFERENCES/` — Canva inspiration and template references. Copyrighted templates are linked, not redistributed.
-- `04_COMPARATIVE_ANALYSIS/` — side-by-side studies.
+- `04_COMPARATIVE_ANALYSIS/` — [analysis worksheet](04_COMPARATIVE_ANALYSIS/ANALYSIS_TEMPLATE.md) and [research methodology](04_COMPARATIVE_ANALYSIS/METHODOLOGY.md).
 - `05_DESIGN_PRINCIPLES/` — reusable design principles.
-- `catalogue/` — central metadata catalogue.
+- `catalogue/` — central catalogue and [source collections directory](catalogue/SOURCE_COLLECTIONS.md).
 
 ## Collection principles
 
@@ -26,4 +30,4 @@ The goal is to build a traceable collection of presentation examples, slide deck
 
 Narrative structure, composition, typography, colour, spacing, alignment, charts, image selection, information density, originality and audience relevance.
 
-See [catalogue/README.md](catalogue/README.md), [catalogue/references.csv](catalogue/references.csv) and [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for adding references.
